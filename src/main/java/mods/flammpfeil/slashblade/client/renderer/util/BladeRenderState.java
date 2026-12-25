@@ -271,7 +271,6 @@ public class BladeRenderState {
                     .useLightmap()
                     .useOverlay()
                     .affectsCrumbling()
-                    .sortOnUpload()
                     .setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
                     .createRenderSetup();
 
@@ -322,7 +321,6 @@ public class BladeRenderState {
                     .useLightmap()
                     .useOverlay()
                     .affectsCrumbling()
-                    .sortOnUpload()
                     .setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
                     .createRenderSetup();
 
@@ -341,7 +339,6 @@ public class BladeRenderState {
                     .useLightmap()
                     .useOverlay()
                     .affectsCrumbling()
-                    .sortOnUpload()
                     .setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
                     .createRenderSetup();
 
@@ -361,7 +358,6 @@ public class BladeRenderState {
                     .setTextureTransform(new TextureTransform.OffsetTextureTransform(k.x, k.y))
                     .useLightmap()
                     .useOverlay()
-                    .sortOnUpload()
                     .createRenderSetup();
 
             return RenderType.create("slashblade_charge_effect_" + k.texture + "_" + k.x + "_" + k.y, state);
@@ -379,7 +375,6 @@ public class BladeRenderState {
                     .useLightmap()
                     .useOverlay()
                     .affectsCrumbling()
-                    .sortOnUpload()
                     .setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
                     .createRenderSetup();
 
@@ -398,7 +393,6 @@ public class BladeRenderState {
                     .useLightmap()
                     .useOverlay()
                     .affectsCrumbling()
-                    .sortOnUpload()
                     .setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
                     .createRenderSetup();
 
