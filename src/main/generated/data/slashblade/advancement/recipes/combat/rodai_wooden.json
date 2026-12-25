@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "slashblade:rodai_wooden"
+        "recipes": "slashblade:rodai_wooden"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "slashblade:doutanuki"
+        "recipes": "slashblade:doutanuki"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -3,7 +3,7 @@ package cn.sh1rocu.slashblade.mixin.common;
 import cn.sh1rocu.slashblade.api.extension.ItemSlashBladeExtension;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import net.minecraft.advancements.criterion.SingleComponentItemPredicate;
+import net.minecraft.advancements.predicates.SingleComponentItemPredicate;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.predicates.AttributeModifiersPredicate;
 import net.minecraft.world.item.ItemStack;

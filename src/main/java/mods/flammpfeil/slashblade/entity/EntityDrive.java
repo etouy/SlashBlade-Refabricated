@@ -24,7 +24,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -286,12 +286,12 @@ public class EntityDrive extends EntityAbstractSummonedSword {
         }
 
         int fireTime = targetEntity.getRemainingFireTicks();
-        if (this.isOnFire() && !(targetEntity instanceof EnderMan)) {
+        if (this.isOnFire() && !(targetEntity instanceof Enderman)) {
             targetEntity.igniteForSeconds(5);
         }
 
         // todo: attack manager
-        targetEntity.invulnerableTime = 0;
+        targetEntity.setInvulnerableTime(0);
         if (this.getOwner() instanceof LivingEntity living) {
             damageValue *= living.getAttributeValue(Attributes.ATTACK_DAMAGE);
             //评分等级加成

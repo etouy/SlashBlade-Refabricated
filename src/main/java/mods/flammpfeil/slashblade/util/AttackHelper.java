@@ -205,7 +205,7 @@ public class AttackHelper {
     public static void applyKnockback(LivingEntity attacker, Entity target, float knockback) {
         if (knockback > 0) {
             if (target instanceof LivingEntity living) {
-                living.knockback(knockback * 0.5D, Mth.sin(attacker.getYRot() * ((float) Math.PI / 180F)), -Mth.cos(attacker.getYRot() * ((float) Math.PI / 180F)));
+                living.knockback(knockback * 0.5D, Mth.sin(attacker.getYRot() * ((float) Math.PI / 180F)), -Mth.cos(attacker.getYRot() * ((float) Math.PI / 180F)), attacker.damageSources().mobAttack(attacker), 0.0F, false);
             } else {
                 target.push(-Mth.sin(attacker.getYRot() * ((float) Math.PI / 180F)) * knockback * 0.5D, 0.1D, Mth.cos(attacker.getYRot() * ((float) Math.PI / 180F)) * knockback * 0.5D);
             }
@@ -218,10 +218,9 @@ public class AttackHelper {
      * 恢复目标原有速度（用于ServerPlayer）
      */
     public static void restoreTargetMotionIfNeeded(Entity target, Vec3 originalMotion) {
-        if (target instanceof ServerPlayer serverPlayer && target.hurtMarked) {
+        if (target instanceof ServerPlayer serverPlayer) {
             target.setDeltaMovement(originalMotion);
             serverPlayer.connection.send(new ClientboundSetEntityMotionPacket(target));
-            target.hurtMarked = false;
         }
     }
 

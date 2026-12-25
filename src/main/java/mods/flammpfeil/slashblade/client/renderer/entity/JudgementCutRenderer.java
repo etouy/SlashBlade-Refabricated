@@ -56,8 +56,8 @@ public class JudgementCutRenderer<T extends EntityJudgementCut> extends EntityRe
         try (MSAutoCloser msac = MSAutoCloser.pushMatrix(poseStack)) {
 
             poseStack
-                    .mulPose(Axis.YP.rotationDegrees(Mth.lerp(state.sb$partialTick(), state.yRotO, state.yRot) - 90.0F));
-            poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(state.sb$partialTick(), state.xRotO, state.xRot)));
+                    .rotate(Axis.YP.rotationDegrees(Mth.lerp(state.sb$partialTick(), state.yRotO, state.yRot) - 90.0F));
+            poseStack.rotate(Axis.ZP.rotationDegrees(Mth.lerp(state.sb$partialTick(), state.xRotO, state.xRot)));
 
             WavefrontObject model = BladeModelManager.getInstance().getModel(modelLocation);
 
@@ -72,7 +72,7 @@ public class JudgementCutRenderer<T extends EntityJudgementCut> extends EntityRe
 
             int seed = state.seed;
 
-            poseStack.mulPose(Axis.YP.rotationDegrees(seed));
+            poseStack.rotate(Axis.YP.rotationDegrees(seed));
 
             float scale = 0.01f;
             poseStack.scale(scale, scale, scale);
@@ -111,8 +111,8 @@ public class JudgementCutRenderer<T extends EntityJudgementCut> extends EntityRe
             for (int l = 0; l < windCount; l++) {
                 try (MSAutoCloser msacB = MSAutoCloser.pushMatrix(poseStack)) {
 
-                    poseStack.mulPose(Axis.XP.rotationDegrees((360.0f / windCount) * l));
-                    poseStack.mulPose(Axis.YP.rotationDegrees(30.0f));
+                    poseStack.rotate(Axis.XP.rotationDegrees((360.0f / windCount) * l));
+                    poseStack.rotate(Axis.YP.rotationDegrees(30.0f));
 
                     double rotWind = 360.0 / 20.0;
 
@@ -132,7 +132,7 @@ public class JudgementCutRenderer<T extends EntityJudgementCut> extends EntityRe
                     float windScale = (float) (0.4 + progress);
                     poseStack.scale(windScale, windScale, windScale);
 
-                    poseStack.mulPose(Axis.ZP.rotationDegrees((float) (rotWind * offsetTicks)));
+                    poseStack.rotate(Axis.ZP.rotationDegrees((float) (rotWind * offsetTicks)));
 
                     Color cc = new Color(col.getRed(), col.getGreen(), col.getBlue(),
                             0xff & (int) (Math.min(0, 0xFF * Math.sin(rad) * baseAlpha)));

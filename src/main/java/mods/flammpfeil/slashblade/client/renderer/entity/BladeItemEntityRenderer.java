@@ -66,7 +66,7 @@ public class BladeItemEntityRenderer extends ItemEntityRenderer {
     private void renderBlade(BladeItemEntityRenderState state, PoseStack matrixStackIn, SubmitNodeCollector submitNodeCollector) {
         if (state.itemRenderState != null) {
             try (MSAutoCloser msac = MSAutoCloser.pushMatrix(matrixStackIn)) {
-                matrixStackIn.mulPose(Axis.YP.rotationDegrees(state.entityYaw));
+                matrixStackIn.rotate(Axis.YP.rotationDegrees(state.entityYaw));
 
                 EnumSet<SwordType> types = state.itemRenderState.swordTypes;
                 Identifier modelLocation = state.modelLocation;
@@ -98,23 +98,23 @@ public class BladeItemEntityRenderer extends ItemEntityRenderer {
                     if (state.isInWater) {
 
                         matrixStackIn.translate(0, 0.025f, 0);
-                        matrixStackIn.mulPose(Axis.YP.rotationDegrees(state.bobOffset));
+                        matrixStackIn.rotate(Axis.YP.rotationDegrees(state.bobOffset));
 
                         matrixStackIn.scale(scale, scale, scale);
 
-                        matrixStackIn.mulPose(Axis.XP.rotationDegrees(90));
+                        matrixStackIn.rotate(Axis.XP.rotationDegrees(90));
 
                     } else if (!state.onGround) {
                         matrixStackIn.scale(scale, scale, scale);
 
                         float speed = -81f;
-                        matrixStackIn.mulPose(Axis.ZP.rotationDegrees(speed * (state.tickCount + state.sb$partialTick())));
+                        matrixStackIn.rotate(Axis.ZP.rotationDegrees(speed * (state.tickCount + state.sb$partialTick())));
                         matrixStackIn.translate(xOffset, 0, 0);
                     } else {
                         matrixStackIn.scale(scale, scale, scale);
 
                         matrixStackIn
-                                .mulPose(Axis.ZP.rotationDegrees(60 + (float) Math.toDegrees(state.bobOffset / 6.0)));
+                                .rotate(Axis.ZP.rotationDegrees(60 + (float) Math.toDegrees(state.bobOffset / 6.0)));
                         matrixStackIn.translate(heightOffset, 0, 0);
                     }
 
@@ -130,7 +130,7 @@ public class BladeItemEntityRenderer extends ItemEntityRenderer {
 
                         matrixStackIn.translate(0, 0.025f, 0);
 
-                        matrixStackIn.mulPose(Axis.YP.rotationDegrees(state.bobOffset));
+                        matrixStackIn.rotate(Axis.YP.rotationDegrees(state.bobOffset));
 
                         if (!state.isInWater) {
                             matrixStackIn.translate(0.75, 0, -0.4);
@@ -138,7 +138,7 @@ public class BladeItemEntityRenderer extends ItemEntityRenderer {
 
                         matrixStackIn.scale(scale, scale, scale);
 
-                        matrixStackIn.mulPose(Axis.XP.rotationDegrees(90));
+                        matrixStackIn.rotate(Axis.XP.rotationDegrees(90));
 
                         String renderTarget = "sheath";
 

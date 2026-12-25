@@ -65,20 +65,20 @@ public class SummonedSwordRenderer<T extends EntityAbstractSummonedSword> extend
             boolean hasHitEntity = state.hasHitEntity;
 
             if (hasHitEntity) {
-                poseStack.mulPose(Axis.YN.rotationDegrees(Mth.rotLerp(state.sb$partialTick(), state.hitsYRotO, state.hitsYRot) - 90));
-                poseStack.mulPose(Axis.YN.rotationDegrees(state.offsetYaw));
+                poseStack.rotate(Axis.YN.rotationDegrees(Mth.rotLerp(state.sb$partialTick(), state.hitsYRotO, state.hitsYRot) - 90));
+                poseStack.rotate(Axis.YN.rotationDegrees(state.offsetYaw));
             } else {
-                poseStack.mulPose(
+                poseStack.rotate(
                         Axis.YP.rotationDegrees(Mth.rotLerp(state.sb$partialTick(), state.yRotO, state.yRot) - 90.0F));
             }
 
-            poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.rotLerp(state.sb$partialTick(), state.xRotO, state.xRot)));
+            poseStack.rotate(Axis.ZP.rotationDegrees(Mth.rotLerp(state.sb$partialTick(), state.xRotO, state.xRot)));
 
-            poseStack.mulPose(Axis.XP.rotationDegrees(state.roll));
+            poseStack.rotate(Axis.XP.rotationDegrees(state.roll));
 
             float scale = 0.0075f;
             poseStack.scale(scale, scale, scale);
-            poseStack.mulPose(Axis.YP.rotationDegrees(90.0F));
+            poseStack.rotate(Axis.YP.rotationDegrees(90.0F));
 
             if (hasHitEntity) {
                 poseStack.translate(0, 0, -100);

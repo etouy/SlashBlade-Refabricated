@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "slashblade:rodai_netherite_smithing"
+        "recipes": "slashblade:rodai_netherite_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

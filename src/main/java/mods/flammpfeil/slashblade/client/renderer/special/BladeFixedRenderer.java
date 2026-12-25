@@ -18,7 +18,7 @@ public class BladeFixedRenderer extends BladeBaseRenderer {
         if (state.isFramed && state.bladeStandState != null) {
             SlashBladeTEISR.renderModel(state, poseStack, submitNodeCollector, lightCoords);
         } else {
-            poseStack.mulPose(Axis.YP.rotationDegrees(180.0f));
+            poseStack.rotate(Axis.YP.rotationDegrees(180.0f));
             SlashBladeTEISR.renderIcon(state, poseStack, submitNodeCollector, lightCoords, 0.0095f);
         }
     }

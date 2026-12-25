@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "slashblade:slashblade_wood"
+        "recipes": "slashblade:slashblade_wood"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

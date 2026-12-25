@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "slashblade:ruby"
+        "recipes": "slashblade:ruby"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -28,7 +28,7 @@ public class ArrowReflector {
         if (!isMatch(arrow, attacker))
             return;
 
-        arrow.hurtMarked = true;
+        
         if (attacker != null) {
             Vec3 dir = attacker.getLookAngle();
 

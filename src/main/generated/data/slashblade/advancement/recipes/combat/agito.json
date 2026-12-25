@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "slashblade:agito"
+        "recipes": "slashblade:agito"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

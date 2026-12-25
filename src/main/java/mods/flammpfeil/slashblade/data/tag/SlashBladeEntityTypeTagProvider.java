@@ -9,6 +9,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -20,7 +21,7 @@ public class SlashBladeEntityTypeTagProvider extends FabricTagsProvider.EntityTy
     @Override
     protected void addTags(Provider lookupProvider) {
         this.builder(EntityTypeTags.ATTACKABLE_BLACKLIST)
-                .add(EntityType.VILLAGER.builtInRegistryHolder().key())
+                .add(EntityTypes.VILLAGER.builtInRegistryHolder().key())
                 .addOptional(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("touhou_little_maid", "maid")));
 
         this.builder(EntityTypeTags.RENDER_LAYER_BLACKLIST)

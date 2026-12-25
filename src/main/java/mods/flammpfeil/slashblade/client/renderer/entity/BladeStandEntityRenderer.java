@@ -77,35 +77,35 @@ public class BladeStandEntityRenderer extends EntityRenderer<BladeStandEntity, B
             //Vec3 vec = Vec3.upFromBottomCenterOf(blockpos, 0.75).subtract(state.position);
             Vec3 vec = Vec3.atCenterOf(blockpos).subtract(state.position);
             matrixStackIn.translate(vec.x, vec.y, vec.z);
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(state.xRot));
-            matrixStackIn.mulPose(Axis.YP.rotationDegrees(180.0F - state.yRot));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(state.xRot));
+            matrixStackIn.rotate(Axis.YP.rotationDegrees(180.0F - state.yRot));
 
             try (MSAutoCloser msacB = MSAutoCloser.pushMatrix(matrixStackIn)) {
                 int i = state.rotation;
-                matrixStackIn.mulPose(Axis.ZP.rotationDegrees((float) i * 360.0F / 8.0F));
+                matrixStackIn.rotate(Axis.ZP.rotationDegrees((float) i * 360.0F / 8.0F));
 
                 matrixStackIn.scale(2, 2, 2);
                 Item type = state.currentType;
                 if (type == SBItems.BLADESTAND_1) {
-                    matrixStackIn.mulPose(Axis.XP.rotationDegrees(-90f));
+                    matrixStackIn.rotate(Axis.XP.rotationDegrees(-90f));
                 } else if (type == SBItems.BLADESTAND_2) {
-                    matrixStackIn.mulPose(Axis.XP.rotationDegrees(-90f));
+                    matrixStackIn.rotate(Axis.XP.rotationDegrees(-90f));
                 } else if (type == SBItems.BLADESTAND_V) {
-                    matrixStackIn.mulPose(Axis.XP.rotationDegrees(-90f));
+                    matrixStackIn.rotate(Axis.XP.rotationDegrees(-90f));
                 } else if (type == SBItems.BLADESTAND_S) {
-                    matrixStackIn.mulPose(Axis.XP.rotationDegrees(-90f));
+                    matrixStackIn.rotate(Axis.XP.rotationDegrees(-90f));
                 } else if (type == SBItems.BLADESTAND_1_W) {
-                    matrixStackIn.mulPose(Axis.YP.rotationDegrees(180f));
+                    matrixStackIn.rotate(Axis.YP.rotationDegrees(180f));
                     //matrixStackIn.translate(0, 0, -0.15f);
                 } else if (type == SBItems.BLADESTAND_2_W) {
-                    matrixStackIn.mulPose(Axis.YP.rotationDegrees(180f));
+                    matrixStackIn.rotate(Axis.YP.rotationDegrees(180f));
                     //matrixStackIn.translate(0, 0, -0.15f);
                 }
 
                 // stand render
                 if (!state.bladeStand.isEmpty()) {
                     matrixStackIn.pushPose();
-                    matrixStackIn.mulPose(Axis.XP.rotationDegrees(90));
+                    matrixStackIn.rotate(Axis.XP.rotationDegrees(90));
                     matrixStackIn.scale(0.5f, 0.5f, 0.5f);
                     matrixStackIn.translate(0, 0, 0.44);
                     state.bladeStand.submit(matrixStackIn, submitNodeCollector, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
@@ -118,7 +118,7 @@ public class BladeStandEntityRenderer extends EntityRenderer<BladeStandEntity, B
                 }
                 // blade render
                 if (!state.blade.isEmpty()) {
-                    matrixStackIn.mulPose(Axis.YP.rotationDegrees(-180f));
+                    matrixStackIn.rotate(Axis.YP.rotationDegrees(-180f));
                     state.blade.submit(matrixStackIn, submitNodeCollector, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
                 }
 

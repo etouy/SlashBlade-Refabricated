@@ -59,9 +59,9 @@ public class SlashEffectRenderer<T extends EntitySlashEffect> extends EntityRend
         try (MSAutoCloser msac = MSAutoCloser.pushMatrix(poseStack)) {
 
             poseStack
-                    .mulPose(Axis.YP.rotationDegrees(-Mth.lerp(state.sb$partialTick(), state.yRotO, state.yRot) - 90.0F));
-            poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(state.sb$partialTick(), state.xRotO, state.xRot)));
-            poseStack.mulPose(Axis.XP.rotationDegrees(state.rotationRoll));
+                    .rotate(Axis.YP.rotationDegrees(-Mth.lerp(state.sb$partialTick(), state.yRotO, state.yRot) - 90.0F));
+            poseStack.rotate(Axis.ZP.rotationDegrees(Mth.lerp(state.sb$partialTick(), state.xRotO, state.xRot)));
+            poseStack.rotate(Axis.XP.rotationDegrees(state.rotationRoll));
 
             WavefrontObject model = BladeModelManager.getInstance().getModel(modelLocation);
 
@@ -80,7 +80,7 @@ public class SlashEffectRenderer<T extends EntitySlashEffect> extends EntityRend
             // baseAlpha = Math.sin(Math.PI * progress);
 
             // time
-            poseStack.mulPose(Axis.YP.rotationDegrees(state.rotationOffset - 135.0F * progress));
+            poseStack.rotate(Axis.YP.rotationDegrees(state.rotationOffset - 135.0F * progress));
 
             poseStack.scale(1, 0.25f, 1);
 

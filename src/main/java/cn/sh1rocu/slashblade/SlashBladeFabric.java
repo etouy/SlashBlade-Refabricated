@@ -25,7 +25,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class SlashBladeFabric implements ModInitializer {
 
-    public static HolderLookup.Provider SERVER_ACCESS = VanillaRegistries.createLookup();
+    public static HolderLookup.Provider SERVER_ACCESS = VanillaRegistries.createWorldLookup();
 
     @Override
     public void onInitialize() {

@@ -157,31 +157,31 @@ public class LayerMainBlade<S extends EntityRenderState, M extends EntityModel<S
                 switch (carrytype) {
                     case PSO2:
                         matrixStack.translate(1F, -1.125f, 0.20f);
-                        matrixStack.mulPose(CARRY_ROTATION_PSO2);
+                        matrixStack.rotate(CARRY_ROTATION_PSO2);
                         if (mcinstance.options.getCameraType() == CameraType.FIRST_PERSON
                                 && entityId == mcinstance.player.getId()) return;
                         break;
 
                     case KATANA:
                         matrixStack.translate(0.25F, -0.875f, -0.55f);
-                        matrixStack.mulPose(CARRY_ROTATION_KATANA);
+                        matrixStack.rotate(CARRY_ROTATION_KATANA);
                         break;
 
                     case DEFAULT:
                         matrixStack.translate(0.25F, -0.875f, -0.55f);
-                        matrixStack.mulPose(CARRY_ROTATION_DEFAULT);
+                        matrixStack.rotate(CARRY_ROTATION_DEFAULT);
                         break;
 
                     case NINJA:
                         matrixStack.translate(-0.5F, -2f, 0.20f);
-                        matrixStack.mulPose(CARRY_ROTATION_NINJA);
+                        matrixStack.rotate(CARRY_ROTATION_NINJA);
                         if (mcinstance.options.getCameraType() == CameraType.FIRST_PERSON
                                 && entityId == mcinstance.player.getId()) return;
                         break;
 
                     case RNINJA:
                         matrixStack.translate(0.5F, -2f, 0.20f);
-                        matrixStack.mulPose(CARRY_ROTATION_RNINJA);
+                        matrixStack.rotate(CARRY_ROTATION_RNINJA);
                         if (mcinstance.options.getCameraType() == CameraType.FIRST_PERSON
                                 && entityId == mcinstance.player.getId()) return;
                         break;
@@ -283,7 +283,7 @@ public class LayerMainBlade<S extends EntityRenderState, M extends EntityModel<S
                     matrixStack.scale((float) motionScale, (float) motionScale, (float) motionScale);
 
                     // transpoze mmd to mc
-                    matrixStack.mulPose(Axis.ZP.rotationDegrees(180));
+                    matrixStack.rotate(Axis.ZP.rotationDegrees(180));
 
                     Identifier textureLocation = s.getTexture().orElse(DefaultResources.resourceDefaultTexture);
 
@@ -367,9 +367,9 @@ public class LayerMainBlade<S extends EntityRenderState, M extends EntityModel<S
                 PlayerAnimBone bone = animationPlayer.get3DTransform("body");
                 matrixStack.translate(-bone.position.x(), (bone.position.y() + 0.7), -bone.position.z());
                 // These are additive properties
-                matrixStack.mulPose(Axis.ZP.rotation(bone.rotation.z())); // roll
-                matrixStack.mulPose(Axis.YP.rotation(bone.rotation.y())); // pitch
-                matrixStack.mulPose(Axis.XP.rotation(bone.rotation.x())); // yaw
+                matrixStack.rotate(Axis.ZP.rotation(bone.rotation.z())); // roll
+                matrixStack.rotate(Axis.YP.rotation(bone.rotation.y())); // pitch
+                matrixStack.rotate(Axis.XP.rotation(bone.rotation.x())); // yaw
                 matrixStack.translate(0, -0.7d, 0);
             }
         } else {

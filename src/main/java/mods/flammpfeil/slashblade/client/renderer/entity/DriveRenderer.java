@@ -56,14 +56,14 @@ public class DriveRenderer<T extends EntityDrive> extends EntityRenderer<T, Driv
                     / deathTime);
             baseAlpha = Math.max(0, -Math.pow(baseAlpha - 1, 4.0) + 0.75);
 
-            poseStack.mulPose(
+            poseStack.rotate(
                     Axis.YP.rotationDegrees(Mth.rotLerp(state.sb$partialTick(), state.yRotO, state.yRot - 90.0F)));
-            poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.rotLerp(state.sb$partialTick(), state.xRotO, state.xRot)));
-            poseStack.mulPose(Axis.XP.rotationDegrees(state.rotationRoll));
+            poseStack.rotate(Axis.ZP.rotationDegrees(Mth.rotLerp(state.sb$partialTick(), state.xRotO, state.xRot)));
+            poseStack.rotate(Axis.XP.rotationDegrees(state.rotationRoll));
 
             float scale = 0.015f;
             poseStack.scale(scale, scale, scale);
-            poseStack.mulPose(Axis.YP.rotationDegrees(90.0F));
+            poseStack.rotate(Axis.YP.rotationDegrees(90.0F));
             int color = state.color & 0xFFFFFF;
             int alpha = ((0xFF & (int) (0xFF * baseAlpha)) << 24);
             WavefrontObject model = BladeModelManager.getInstance().getModel(MODEL);

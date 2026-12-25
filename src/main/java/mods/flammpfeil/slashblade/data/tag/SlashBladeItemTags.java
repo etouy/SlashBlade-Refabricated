@@ -31,15 +31,15 @@ public class SlashBladeItemTags extends FabricTagsProvider.ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        this.valueLookupBuilder(ItemTags.SWORDS).add(
-                SBItems.SLASHBLADE,
-                SBItems.SLASHBLADE_BAMBOO,
-                SBItems.SLASHBLADE_SILVERBAMBOO,
-                SBItems.SLASHBLADE_WHITE,
-                SBItems.SLASHBLADE_WOOD);
+        this.builder(ItemTags.SWORDS).add(
+                SBItems.SLASHBLADE.builtInRegistryHolder().key(),
+                SBItems.SLASHBLADE_BAMBOO.builtInRegistryHolder().key(),
+                SBItems.SLASHBLADE_SILVERBAMBOO.builtInRegistryHolder().key(),
+                SBItems.SLASHBLADE_WHITE.builtInRegistryHolder().key(),
+                SBItems.SLASHBLADE_WOOD.builtInRegistryHolder().key());
 
-        this.valueLookupBuilder(CAN_REPAIR_BLADE)
-                .forceAddTag(PROUD_SOULS)
-                .forceAddTag(ItemTags.STONE_TOOL_MATERIALS);
+        this.builder(CAN_REPAIR_BLADE)
+                .addTag(PROUD_SOULS)
+                .addTag(ItemTags.STONE_TOOL_MATERIALS);
     }
 }

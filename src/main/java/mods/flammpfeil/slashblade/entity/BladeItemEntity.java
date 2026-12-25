@@ -56,7 +56,7 @@ public class BladeItemEntity extends ItemEntity implements EntityExtension {
     }
 
     public void init() {
-        this.setInvulnerable(true);
+        this.setPermanentlyInvulnerable(true);
 
         var output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, this.registryAccess());
         this.saveWithoutId(output);

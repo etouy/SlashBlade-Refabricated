@@ -1,13 +1,7 @@
 package jp.nyatla.nymmd;
 
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
 import jp.nyatla.nymmd.types.*;
-import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.opengl.GL11;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -123,86 +117,6 @@ public class MmdMotionPlayerGL2 extends MmdMotionPlayer {
             ft[p2++] = ((float) (vp.x * mat.m01 + vp.y * mat.m11 + vp.z * mat.m21));
             ft[p2++] = ((float) (vp.x * mat.m02 + vp.y * mat.m12 + vp.z * mat.m22));
         }
-    }
-
-    public void render() {
-        GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
-        GL11.glPushClientAttrib(GL11.GL_CLIENT_ALL_ATTRIB_BITS);
-
-        GL11.glEnable(GL11.GL_CULL_FACE);
-        GL11.glCullFace(GL11.GL_FRONT);
-        GL11.glEnable(GL11.GL_NORMALIZE);
-        GL11.glShadeModel(GL11.GL_SMOOTH);
-
-        // とりあえずbufferに変換しよう
-        // とりあえず転写用
-
-        Tesselator tesselator = Tesselator.getInstance();
-        int number_of_vertex = this._ref_pmd_model.getNumberOfVertex();
-
-        // 頂点座標、法線、テクスチャ座標の各配列をセット
-        for (int i = this._materials.length - 1; i >= 0; i--) {
-            BufferBuilder wr = tesselator.begin(VertexFormat.Mode.TRIANGLES, DefaultVertexFormat.POSITION_TEX_COLOR_NORMAL);
-
-            final Material mt_ptr = this._materials[i];
-
-            for (int pos : mt_ptr.indices) {
-                int npos = number_of_vertex * 3 + pos * 3;
-                // wr.setNormal(_fbuf[npos++], _fbuf[npos++], _fbuf[npos++]);
-                int vpos = pos * 3;
-                // wr.addVertexWithUV(_fbuf[vpos++],_fbuf[vpos++],_fbuf[vpos++],this._tex_array[pos].u,this._tex_array[pos].v);
-                wr.addVertex(_fbuf[vpos++], _fbuf[vpos++], -_fbuf[vpos++])
-                        .setUv(this._tex_array[pos].u, this._tex_array[pos].v)
-                        .setNormal(_fbuf[npos++], _fbuf[npos++], _fbuf[npos++]).setColor(1, 1, 1, 1);
-            }
-
-            // マテリアル設定
-            /**/
-            GL11.glEnable(GL11.GL_COLOR_MATERIAL);
-            GL11.glColorMaterial(GL11.GL_FRONT_AND_BACK, GL11.GL_AMBIENT_AND_DIFFUSE);
-
-            GL11.glColor4f(mt_ptr.color[0], mt_ptr.color[1], mt_ptr.color[2], mt_ptr.color[3]);
-
-            // GL11.glColor4f(mt_ptr.color.get(0),mt_ptr.color.get(1),mt_ptr.color.get(2),mt_ptr.color.get(3));
-
-            /**/
-
-            /*
-             * FloatBuffer color = makeFloatBuffer(12); mt_ptr.color.position(0);
-             * color.put(mt_ptr.color); color.position(0);
-             * GL11.glMaterial(GL11.GL_FRONT_AND_BACK, GL11.GL_DIFFUSE, color);
-             * color.position(4); GL11.glMaterial(GL11.GL_FRONT_AND_BACK, GL11.GL_AMBIENT,
-             * color); color.position(8); GL11.glMaterial(GL11.GL_FRONT_AND_BACK,
-             * GL11.GL_SPECULAR, color); GL11.glMaterialf(GL11.GL_FRONT_AND_BACK,
-             * GL11.GL_SHININESS, 0);//mt_ptr.fShininess); /
-             **/
-
-            // カリング判定：何となくうまくいったから
-            if ((0x100 & mt_ptr.unknown) == 0x100) {
-                GL11.glDisable(GL11.GL_CULL_FACE);
-            } else {
-                GL11.glEnable(GL11.GL_CULL_FACE);
-            }
-
-            if (mt_ptr.texture_id != null) {
-                GL11.glEnable(GL11.GL_TEXTURE_2D);
-                Minecraft.getInstance().getEntityRenderDispatcher().textureManager.getTexture(mt_ptr.texture_id);
-            } else {
-                GL11.glDisable(GL11.GL_TEXTURE_2D);
-            }
-            /*
-             * if (mt_ptr.texture_id!=0) { // テクスチャありならBindする
-             * GL11.glEnable(GL11.GL_TEXTURE_2D); GL11.glBindTexture(GL11.GL_TEXTURE_2D,
-             * mt_ptr.texture_id); } else { // テクスチャなし GL11.glDisable(GL11.GL_TEXTURE_2D); }
-             */
-
-            // 頂点インデックスを指定してポリゴン描画
-            // GL11.glDrawElements(GL11.GL_TRIANGLES, mt_ptr.indices);
-
-        }
-
-        GL11.glPopClientAttrib();
-        GL11.glPopAttrib();
     }
 
     private static FloatBuffer makeFloatBuffer(int i_size) {

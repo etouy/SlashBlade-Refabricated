@@ -44,14 +44,13 @@
     "slashblade.mixins.json",
     "slashblade.fabric.mixins.json",
     "slashblade.thetwilightforest.mixins.json",
-    "slashblade.patchouli.mixins.json",
-    "slashblade.emi.mixins.json",
+    
     "slashblade.ar.mixins.json"
   ],
   "accessWidener": "slashblade.classtweaker",
   "depends": {
     "fabric-api": "*",
-    "minecraft": ">=26.1",
+    "minecraft": "~26.3",
     "forgeconfigapiport": "*"
   }
 }

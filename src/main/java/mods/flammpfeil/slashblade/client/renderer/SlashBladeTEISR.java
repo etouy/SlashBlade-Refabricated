@@ -232,10 +232,10 @@ public class SlashBladeTEISR {
                 renderTarget = "blade";
 
             matrixStack.translate(bladeOffset.x, bladeOffset.y, bladeOffset.z);
-            matrixStack.mulPose(Axis.ZP.rotationDegrees(bladeOffsetRot));
+            matrixStack.rotate(Axis.ZP.rotationDegrees(bladeOffsetRot));
 
             if (vFlip) {
-                matrixStack.mulPose(Axis.XP.rotationDegrees(180.0f));
+                matrixStack.rotate(Axis.XP.rotationDegrees(180.0f));
                 matrixStack.translate(0, -15, 0);
 
                 matrixStack.translate(0, 5, 0);
@@ -244,11 +244,11 @@ public class SlashBladeTEISR {
             if (hFlip) {
                 double offset = defaultOffset;
                 matrixStack.translate(-offset, 0, 0);
-                matrixStack.mulPose(Axis.YP.rotationDegrees(180.0f));
+                matrixStack.rotate(Axis.YP.rotationDegrees(180.0f));
                 matrixStack.translate(offset, 0, 0);
             }
 
-            matrixStack.mulPose(Axis.ZP.rotationDegrees(bladeOffsetBaseRot));
+            matrixStack.rotate(Axis.ZP.rotationDegrees(bladeOffsetBaseRot));
 
             BladeRenderState.renderOverrided(state, model, renderTarget, textureLocation, matrixStack, submitNodeCollector,
                     lightIn);
@@ -261,10 +261,10 @@ public class SlashBladeTEISR {
                 String renderTarget = "sheath";
 
                 matrixStack.translate(sheathOffset.x, sheathOffset.y, sheathOffset.z);
-                matrixStack.mulPose(Axis.ZP.rotationDegrees(sheathOffsetRot));
+                matrixStack.rotate(Axis.ZP.rotationDegrees(sheathOffsetRot));
 
                 if (vFlip) {
-                    matrixStack.mulPose(Axis.XP.rotationDegrees(180.0f));
+                    matrixStack.rotate(Axis.XP.rotationDegrees(180.0f));
                     matrixStack.translate(0, -15, 0);
 
                     matrixStack.translate(0, 5, 0);
@@ -273,11 +273,11 @@ public class SlashBladeTEISR {
                 if (hFlip) {
                     double offset = defaultOffset;
                     matrixStack.translate(-offset, 0, 0);
-                    matrixStack.mulPose(Axis.YP.rotationDegrees(180.0f));
+                    matrixStack.rotate(Axis.YP.rotationDegrees(180.0f));
                     matrixStack.translate(offset, 0, 0);
                 }
 
-                matrixStack.mulPose(Axis.ZP.rotationDegrees(sheathOffsetBaseRot));
+                matrixStack.rotate(Axis.ZP.rotationDegrees(sheathOffsetBaseRot));
 
                 BladeRenderState.renderOverrided(state, model, renderTarget, textureLocation, matrixStack, submitNodeCollector,
                         lightIn);

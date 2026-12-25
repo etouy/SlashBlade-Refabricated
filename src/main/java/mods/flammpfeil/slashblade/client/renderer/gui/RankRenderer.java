@@ -42,12 +42,11 @@ public class RankRenderer implements HudElement {
         if (mc.player == null)
             return;
         // if(!mc.isGameFocused()) return;
-        if (!Minecraft.renderNames())
+        if (mc.gui.hud.isHidden())
             return;
-        if (mc.screen != null) {
-            if (!(mc.screen instanceof ChatScreen))
-                return;
-        }
+        var currentScreen = mc.gui.screen();
+        if (currentScreen != null && !(currentScreen instanceof ChatScreen))
+            return;
 
         LocalPlayer player = mc.player;
         long time = System.currentTimeMillis();

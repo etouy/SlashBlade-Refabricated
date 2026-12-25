@@ -31,7 +31,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -537,12 +537,12 @@ public class EntityAbstractSummonedSword extends Projectile implements IShootabl
         }
 
         int fireTime = targetEntity.getRemainingFireTicks();
-        if (this.isOnFire() && !(targetEntity instanceof EnderMan)) {
+        if (this.isOnFire() && !(targetEntity instanceof Enderman)) {
             targetEntity.igniteForSeconds(5);
         }
 
         // todo: attack manager
-        targetEntity.invulnerableTime = 0;
+        targetEntity.setInvulnerableTime(0);
         float scale = 1f;
         if (shooter instanceof LivingEntity living) {
             scale = (float) (AttackManager.getSlashBladeDamageScale(living) * SLASHBLADE_DAMAGE_MULTIPLIER.get());
@@ -686,10 +686,10 @@ public class EntityAbstractSummonedSword extends Projectile implements IShootabl
         for (MobEffectInstance effectinstance : effects) {
             var holder = effectinstance.getEffect();
             MobEffect effect = holder.value();
-            if (effect.isInstantenous()) {
+            if (effect.isInstantaneous()) {
                 Entity shooter = this.getShooter();
                 if (shooter != null && this.level() instanceof ServerLevel serverLevel) {
-                    effect.applyInstantenousEffect(serverLevel, this, shooter, focusEntity, effectinstance.getAmplifier(),
+                    effect.applyInstantaneousEffect(serverLevel, this, shooter, focusEntity, effectinstance.getAmplifier(),
                             factor);
                 }
             } else {

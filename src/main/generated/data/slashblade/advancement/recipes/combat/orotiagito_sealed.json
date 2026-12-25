@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "slashblade:orotiagito_sealed"
+        "recipes": "slashblade:orotiagito_sealed"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

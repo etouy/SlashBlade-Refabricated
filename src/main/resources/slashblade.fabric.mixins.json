@@ -4,17 +4,13 @@
   "required": true,
   "minVersion": "0.8",
   "plugin": "cn.sh1rocu.slashblade.util.MixinPlugin",
-  "refmap": "slashblade.refmap.json",
   "mixins": [
     "accessor.AnvilMenuAccessor",
     "accessor.BlockBehaviorAccessor",
     "accessor.MobAccessor",
-    "accessor.MultiPlayerGameModeAccessor",
     "accessor.ServerPlayerAccessor",
-    "accessor.VanillaRegistriesAccessor",
     "common.AbstractHorseMixin",
     "common.AnvilMenuMixin",
-    "common.CamelMixin",
     "common.EnderDragonMixin",
     "common.EntityMixin",
     "common.ItemEntityMixin",
@@ -31,6 +27,7 @@
     "common.SlimeMixin"
   ],
   "client": [
+    "accessor.MultiPlayerGameModeAccessor",
     "accessor.AdvancementsScreenAccessor",
     "accessor.AdvancementTabAccessor",
     "accessor.AdvancementWidgetAccessor",

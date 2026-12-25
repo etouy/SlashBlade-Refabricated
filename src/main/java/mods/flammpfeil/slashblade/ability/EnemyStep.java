@@ -1,5 +1,7 @@
 package mods.flammpfeil.slashblade.ability;
 
+import net.minecraft.world.item.DyeColor;
+
 import cn.sh1rocu.slashblade.util.SoundUtil;
 import mods.flammpfeil.slashblade.SlashBlade;
 import mods.flammpfeil.slashblade.capability.slashblade.CapabilitySlashBlade;
@@ -85,7 +87,7 @@ public class EnemyStep {
 
         if (worldIn instanceof ServerLevel serverLevel) {
             serverLevel.sendParticles(
-                    new BlockParticleOption(ParticleTypes.BLOCK, Blocks.ORANGE_STAINED_GLASS.defaultBlockState()),
+                    new BlockParticleOption(ParticleTypes.BLOCK, Blocks.STAINED_GLASS.pick(DyeColor.ORANGE).defaultBlockState()),
                     sender.getX(), sender.getY(), sender.getZ(), 20, 0.0D, 0.0D, 0.0D, 0.15F);
         }
     }

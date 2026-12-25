@@ -22,7 +22,7 @@ import net.minecraft.util.context.ContextMap;
 @FunctionalInterface
 public interface ExtendedUnbakedGeometry extends UnbakedGeometry {
     ContextKeySet SET_EMPTY = (new ContextKeySet.Builder()).build();
-    ContextMap MAP_EMPTY = new ContextMap.Builder().create(SET_EMPTY);
+    ContextMap MAP_EMPTY = ContextMap.builder().buildAndValidate(SET_EMPTY);
 
     @Override
     default QuadCollection bake(TextureSlots textureSlots, ModelBaker modelBaker, ModelState modelState, ModelDebugName name) {

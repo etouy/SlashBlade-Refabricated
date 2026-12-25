@@ -158,7 +158,7 @@ public class Guard {
         if (!isProjectile) {
             Entity entity = source.getDirectEntity();
             if (entity instanceof LivingEntity) {
-                ((LivingEntity) entity).knockback(0.5D, entity.getX() - victim.getX(), entity.getZ() - victim.getZ());
+                ((LivingEntity) entity).knockback(0.5D, entity.getX() - victim.getX(), entity.getZ() - victim.getZ(), victim.damageSources().generic(), 0.0F, false);
             }
         }
 

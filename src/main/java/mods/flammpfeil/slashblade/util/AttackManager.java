@@ -304,13 +304,13 @@ public class AttackManager {
 
     public static void doManagedAttack(Consumer<Entity> attack, Entity target, boolean forceHit, boolean resetHit) {
         if (forceHit) {
-            target.invulnerableTime = 0;
+            target.setInvulnerableTime(0);
         }
 
         attack.accept(target);
 
         if (resetHit) {
-            target.invulnerableTime = 0;
+            target.setInvulnerableTime(0);
         }
     }
 

@@ -60,12 +60,12 @@ public class UserPoseOverrider {
         // float f = Mth.rotLerp(event.getPartialTick(), entity.yBodyRotO, entity.yBodyRot);
         float f = humanoidRenderState.bodyRot;
         var matrixStackIn = event.getPoseStack();
-        matrixStackIn.mulPose(Axis.YP.rotationDegrees(180.0F - f));
+        matrixStackIn.rotate(Axis.YP.rotationDegrees(180.0F - f));
         anotherPoseRotP(matrixStackIn, humanoidRenderState, event.getPartialTick());
 
-        matrixStackIn.mulPose(Axis.YP.rotationDegrees(Mth.rotLerp(event.getPartialTick(), rot, rotPrev)));
+        matrixStackIn.rotate(Axis.YP.rotationDegrees(Mth.rotLerp(event.getPartialTick(), rot, rotPrev)));
         anotherPoseRotN(matrixStackIn, humanoidRenderState, event.getPartialTick());
-        matrixStackIn.mulPose(Axis.YN.rotationDegrees(180.0F - f));
+        matrixStackIn.rotate(Axis.YN.rotationDegrees(180.0F - f));
     }
 
     public static void anotherPoseRotP(PoseStack matrixStackIn, HumanoidRenderState renderState, float partialTicks) {
@@ -78,7 +78,7 @@ public class UserPoseOverrider {
             float f1 = (float) extraData.fallFlyingTicks + partialTicks;
             float f2 = Mth.clamp(f1 * f1 / 100.0F, 0.0F, 1.0F);
             if (!renderState.isAutoSpinAttack) {
-                matrixStackIn.mulPose(Axis.XP.rotationDegrees(np * f2 * (-90.0F - renderState.xRot)));
+                matrixStackIn.rotate(Axis.XP.rotationDegrees(np * f2 * (-90.0F - renderState.xRot)));
             }
 
             Vec3 vector3d = extraData.viewVector;
@@ -88,12 +88,12 @@ public class UserPoseOverrider {
             if (d0 > 0.0D && d1 > 0.0D) {
                 double d2 = (vector3d1.x * vector3d.x + vector3d1.z * vector3d.z) / Math.sqrt(d0 * d1);
                 double d3 = vector3d1.x * vector3d.z - vector3d1.z * vector3d.x;
-                matrixStackIn.mulPose(Axis.YP.rotation((float) (np * Math.signum(d3) * Math.acos(d2))));
+                matrixStackIn.rotate(Axis.YP.rotation((float) (np * Math.signum(d3) * Math.acos(d2))));
             }
         } else if (f > 0.0F) {
             float f3 = renderState.isInWater ? -90.0F - renderState.xRot : -90.0F;
             float f4 = Mth.lerp(f, 0.0F, f3);
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(np * f4));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(np * f4));
             if (renderState.isVisuallySwimming) {
                 matrixStackIn.translate(0.0D, np * -1.0D, (double) np * 0.3F);
             }
@@ -114,13 +114,13 @@ public class UserPoseOverrider {
             if (d0 > 0.0D && d1 > 0.0D) {
                 double d2 = (vector3d1.x * vector3d.x + vector3d1.z * vector3d.z) / Math.sqrt(d0 * d1);
                 double d3 = vector3d1.x * vector3d.z - vector3d1.z * vector3d.x;
-                matrixStackIn.mulPose(Axis.YP.rotation((float) (np * Math.signum(d3) * Math.acos(d2))));
+                matrixStackIn.rotate(Axis.YP.rotation((float) (np * Math.signum(d3) * Math.acos(d2))));
             }
 
             float f1 = (float) extraData.fallFlyingTicks + partialTicks;
             float f2 = Mth.clamp(f1 * f1 / 100.0F, 0.0F, 1.0F);
             if (!renderState.isAutoSpinAttack) {
-                matrixStackIn.mulPose(Axis.XP.rotationDegrees(np * f2 * (-90.0F - renderState.xRot)));
+                matrixStackIn.rotate(Axis.XP.rotationDegrees(np * f2 * (-90.0F - renderState.xRot)));
             }
         } else if (f > 0.0F) {
             if (renderState.isVisuallySwimming) {
@@ -129,7 +129,7 @@ public class UserPoseOverrider {
 
             float f3 = renderState.isInWater ? -90.0F - renderState.xRot : -90.0F;
             float f4 = Mth.lerp(f, 0.0F, f3);
-            matrixStackIn.mulPose(Axis.XP.rotationDegrees(np * f4));
+            matrixStackIn.rotate(Axis.XP.rotationDegrees(np * f4));
         }
     }
 
@@ -154,6 +154,6 @@ public class UserPoseOverrider {
     public static void invertRot(PoseStack matrixStack, LivingEntityRenderState renderState, float partialTicks) {
         float rot = renderState.getDataOrDefault(RenderStateKeys.PERSISTENT_DATA_YROT, 0F);
         float rotPrev = renderState.getDataOrDefault(RenderStateKeys.PERSISTENT_DATA_PREV_YROT, 0F);
-        matrixStack.mulPose(Axis.YP.rotationDegrees(Mth.rotLerp(partialTicks, rot, rotPrev)));
+        matrixStack.rotate(Axis.YP.rotationDegrees(Mth.rotLerp(partialTicks, rot, rotPrev)));
     }
 }

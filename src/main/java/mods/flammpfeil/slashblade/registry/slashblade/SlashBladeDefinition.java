@@ -1,6 +1,5 @@
 package mods.flammpfeil.slashblade.registry.slashblade;
 
-import cn.sh1rocu.slashblade.mixin.accessor.VanillaRegistriesAccessor;
 import com.google.common.base.Suppliers;
 import com.google.common.collect.Lists;
 import com.mojang.serialization.Codec;

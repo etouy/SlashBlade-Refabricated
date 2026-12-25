@@ -51,12 +51,12 @@ public abstract class LivingEntityMixin extends Entity implements EntityExtensio
             ci.cancel();
     }
 
-    @Inject(method = "swing(Lnet/minecraft/world/InteractionHand;Z)V", at = @At("HEAD"), cancellable = true)
-    private void sb$swingHand(InteractionHand hand, boolean bl, CallbackInfo ci) {
+    @Inject(method = "swing(Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/component/SwingAnimation;Z)Z", at = @At("HEAD"), cancellable = true)
+    private void sb$swingHand(InteractionHand hand, net.minecraft.world.item.component.SwingAnimation animation, boolean bl, CallbackInfoReturnable<Boolean> cir) {
         ItemStack stack = getItemInHand(hand);
         if (!stack.isEmpty() && stack.getItem() instanceof ItemSlashBladeExtension blade) {
             if (blade.onEntitySwing(stack, (LivingEntity) (Object) this))
-                ci.cancel();
+                cir.setReturnValue(false);
         }
     }
 
@@ -89,7 +89,7 @@ public abstract class LivingEntityMixin extends Entity implements EntityExtensio
     }
 
     @ModifyVariable(method = "knockback", at = @At("HEAD"), ordinal = 0, argsOnly = true)
-    private double sb$modifyKnockbackStrength(double strength, double ogstrength, double xRatio, double zRatio, @Share("event") LocalRef<LivingKnockBackEvent> eventRef) {
+    private double sb$modifyKnockbackStrength(double strength, double ogstrength, double xRatio, double zRatio, DamageSource source, float damage, boolean flag, @Share("event") LocalRef<LivingKnockBackEvent> eventRef) {
         var event = CommonHooks.onLivingKnockBack((LivingEntity) (Object) this, (float) strength, xRatio, zRatio);
         eventRef.set(event);
         if (!event.isCanceled() && event.getOriginalStrength() != event.getStrength()) {
@@ -115,7 +115,7 @@ public abstract class LivingEntityMixin extends Entity implements EntityExtensio
     }
 
     @Inject(method = "knockback", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getAttributeValue(Lnet/minecraft/core/Holder;)D"), cancellable = true)
-    private void sb$shouldCancelKnockback(double strength, double xRatio, double zRatio, CallbackInfo ci, @Share("event") LocalRef<LivingKnockBackEvent> eventRef) {
+    private void sb$shouldCancelKnockback(double strength, double xRatio, double zRatio, DamageSource source, float damage, boolean flag, CallbackInfo ci, @Share("event") LocalRef<LivingKnockBackEvent> eventRef) {
         if (eventRef.get().isCanceled())
             ci.cancel();
     }

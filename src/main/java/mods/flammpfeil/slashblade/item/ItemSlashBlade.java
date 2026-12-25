@@ -1,5 +1,7 @@
 package mods.flammpfeil.slashblade.item;
 
+import net.minecraft.world.item.component.SwingAnimation;
+
 import cn.sh1rocu.slashblade.api.extension.EntityExtension;
 import cn.sh1rocu.slashblade.api.extension.ISlashBladeCapabilityProvider;
 import cn.sh1rocu.slashblade.api.extension.ItemSlashBladeExtension;
@@ -26,7 +28,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.item.v1.EnchantingContext;
 import net.minecraft.ChatFormatting;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -182,7 +184,7 @@ public class ItemSlashBlade extends Item implements ItemSlashBladeExtension, ISl
             CapabilityInputState.INPUT_STATE.maybeGet(playerIn).ifPresent((s) -> s.getCommands().remove(InputCommand.R_CLICK));
 
             if (!combo.equals(ComboStateRegistry.getId(ComboStateRegistry.NONE)))
-                playerIn.swing(handIn);
+                playerIn.swing(handIn, SwingAnimation.DEFAULT, true);
 
             return true;
         }).orElse(false);
@@ -260,9 +262,9 @@ public class ItemSlashBlade extends Item implements ItemSlashBladeExtension, ISl
         return amount;
     }
 
-    public static Consumer<Item> getOnBroken(ItemStack stack, LivingEntity user) {
-        return (item) -> {
-            user.onEquippedItemBroken(item, EquipmentSlot.MAINHAND);
+    public static Consumer<ItemStack> getOnBroken(ItemStack stack, LivingEntity user) {
+        return (itemStack) -> {
+            user.onEquippedItemBroken(itemStack, EquipmentSlot.MAINHAND);
 
             var state = CapabilitySlashBlade.getBladeState(stack).orElseThrow(NullPointerException::new);
             if (stack.isEnchanted()) {
@@ -413,7 +415,7 @@ public class ItemSlashBlade extends Item implements ItemSlashBladeExtension, ISl
                             }
                         }
                     }
-                    entityLiving.swing(InteractionHand.MAIN_HAND);
+                    entityLiving.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, true);
                 }
             });
         }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "slashblade:tagayasan"
+        "recipes": "slashblade:tagayasan"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

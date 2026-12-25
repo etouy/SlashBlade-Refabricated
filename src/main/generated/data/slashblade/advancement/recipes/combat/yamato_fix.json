@@ -24,7 +24,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "slashblade:yamato_fix"
+        "recipes": "slashblade:yamato_fix"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.16-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.20.2'
     id 'maven-publish'
 }
 
@@ -66,7 +66,7 @@ repositories {
         url "https://cursemaven.com"
     }
     maven {
-        url = "https://api.modrinth.com/maven"
+        url "https://api.modrinth.com/maven"
     }
     maven {
         url "https://maven.jamieswhiteshirt.com/libs-release"
@@ -76,8 +76,6 @@ repositories {
     }
     maven { url = "https://mvn.devos.one/releases/" }
     maven { url = "https://mvn.devos.one/snapshots/" }
-    // Patchouli
-    maven { url = 'https://maven.blamejared.com' }
     maven {
         url = "https://raw.github.com/Sh1roCu/Sh1roCu_MCRepo/master/repository"
     }
@@ -89,7 +87,7 @@ repositories {
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    
+
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
@@ -97,38 +95,28 @@ dependencies {
     compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
     annotationProcessor 'com.google.code.findbugs:jsr305:3.0.2'
 
-    // CCA
+    // CCA (jar-in-jar, players do not need to install it separately)
     implementation(include("org.ladysnake.cardinal-components-api:cardinal-components-base:${project.cca_version}"))
-    // CCA的item在1.21已弃用，使用原版的DataComponent代替
-    // implementation(include("org.ladysnake.cardinal-components-api:cardinal-components-item:${project.cca_version}"))
+    // CCA item module is not used since 1.21; vanilla DataComponents are used instead
     implementation(include("org.ladysnake.cardinal-components-api:cardinal-components-entity:${project.cca_version}"))
 
-    api "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:26.1.4"
+    api "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:26.3.1"
 
-    implementation "com.zigythebird.playeranim:PlayerAnimationLibFabric:1.2.4+mc.26.1"
+    // PlayerAnimationLib is optional (soft integration); do not bundle it
+    implementation("com.zigythebird.playeranim:PlayerAnimationLib:${project.pal_version}") {
+        capabilities {
+            requireCapability("com.zigythebird.playeranim:PlayerAnimationLib-26.3-fabric")
+        }
+    }
 
     // compile against the JEI API but do not include it at runtime
-    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
-    compileOnly "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
-    // at runtime, use the full JEI jar for Fabric
-    implementation "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${project.jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-fabric-api:${project.jei_version}"
+    // at runtime use the full JEI jar for Fabric
+    implementation "mezz.jei:jei-${minecraft_version}-fabric:${project.jei_version}"
 
-    //暮色森林
-//    compileOnly ""
 
-    implementation("vazkii.patchouli:patchouli-fabric:26.1-94")
-
-//    compileOnly "curse.maven:emi-580555:6420930"
-//    compileOnly "dev.emi:emi-fabric:${emi_version}:api"
-//    compileOnly "dev.emi:emi-fabric:${emi_version}"
-
-    runtimeOnly "maven.modrinth:ankinbt:Rn3wocxw"
-
-//    compileOnly "org.projectlombok:lombok:1.18.38"
-//    annotationProcessor "org.projectlombok:lombok:1.18.38"
-//    implementation "maven.modrinth:accrelatedrendering-refabricated:1.0.5-1.21.1-fabric.1"
-
-    compileOnly "maven.modrinth:iris:1.10.9+26.1-fabric"
+    compileOnly "maven.modrinth:iris:1.12.3+26.3-fabric"
 }
 
 processResources {

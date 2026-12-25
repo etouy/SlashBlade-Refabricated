@@ -246,7 +246,7 @@ public class BlandStandEventHandler {
 
             spawnSucceedEffects(world, bladeStand, random);
 
-            ItemEntity itemEntity = player.drop(orb, true);
+            ItemEntity itemEntity = player.drop(orb, true, net.minecraft.util.Prediction.SERVER_ONLY);
 
             if (pe.isRemovable()) {
                 state.removeSpecialEffect(se);
@@ -309,7 +309,7 @@ public class BlandStandEventHandler {
 
             spawnSucceedEffects(world, bladeStand, random);
 
-            ItemEntity itemEntity = player.drop(orb, true);
+            ItemEntity itemEntity = player.drop(orb, true, net.minecraft.util.Prediction.SERVER_ONLY);
 
             CopySpecialAttackFromBladeEvent e = new CopySpecialAttackFromBladeEvent(
                     pe, orb, itemEntity);

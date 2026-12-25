@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "slashblade:fox_black"
+        "recipes": "slashblade:fox_black"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

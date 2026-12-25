@@ -25,12 +25,12 @@ public class MinecraftMixin {
     @Final
     private DeltaTracker.Timer deltaTracker;
 
-    @Inject(method = "renderFrame", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GameRenderer;render(Lnet/minecraft/client/DeltaTracker;Z)V"))
+    @Inject(method = "renderFrame", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GameRenderer;render()V"))
     private void sb$onRenderStart(boolean advanceGameTime, CallbackInfo ci) {
         RenderFrameEvent.START.invoker().onStart(new RenderFrameEvent.Pre(this.deltaTracker));
     }
 
-    @Inject(method = "renderFrame", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GameRenderer;render(Lnet/minecraft/client/DeltaTracker;Z)V", shift = At.Shift.AFTER))
+    @Inject(method = "renderFrame", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GameRenderer;render()V", shift = At.Shift.AFTER))
     private void sb$onRenderEnd(CallbackInfo ci) {
         RenderFrameEvent.END.invoker().onEnd(new RenderFrameEvent.Post(this.deltaTracker));
     }

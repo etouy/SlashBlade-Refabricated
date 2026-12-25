@@ -535,7 +535,7 @@ public class SlayerStyleArts {
         }
 
         Vec3 offset = deltaMovement.normalize().scale(0.5f).add(0, 0.25, 0);
-        BlockPos offsetPos = new BlockPos(VectorHelper.f2i(player.position().add(offset))).below();
+        BlockPos offsetPos = BlockPos.containing(player.position().add(offset)).below();
         BlockState blockState = player.level().getBlockState(offsetPos);
         @SuppressWarnings("deprecation")
         var liquid = !blockState.liquid();

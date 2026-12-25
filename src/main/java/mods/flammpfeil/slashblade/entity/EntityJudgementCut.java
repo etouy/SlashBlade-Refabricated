@@ -370,8 +370,8 @@ public class EntityJudgementCut extends Projectile implements IShootable {
         for (MobEffectInstance effectinstance : getPotionEffects()) {
             var holder = effectinstance.getEffect();
             MobEffect effect = holder.value();
-            if (effect.isInstantenous() && this.level() instanceof ServerLevel serverLevel) {
-                effect.applyInstantenousEffect(serverLevel, this, this.getShooter(), focusEntity, effectinstance.getAmplifier(),
+            if (effect.isInstantaneous() && this.level() instanceof ServerLevel serverLevel) {
+                effect.applyInstantaneousEffect(serverLevel, this, this.getShooter(), focusEntity, effectinstance.getAmplifier(),
                         factor);
             } else {
                 int duration = (int) (factor * (double) effectinstance.getDuration() + 0.5D);

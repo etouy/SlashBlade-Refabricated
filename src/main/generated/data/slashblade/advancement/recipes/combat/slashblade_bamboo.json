@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "slashblade:slashblade_bamboo"
+        "recipes": "slashblade:slashblade_bamboo"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

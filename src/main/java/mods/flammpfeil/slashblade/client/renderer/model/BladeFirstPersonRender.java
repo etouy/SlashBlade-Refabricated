@@ -50,7 +50,7 @@ public class BladeFirstPersonRender {
         Minecraft mc = Minecraft.getInstance();
         boolean flag = mc.getCameraEntity() instanceof LivingEntity
                 && ((LivingEntity) mc.getCameraEntity()).isSleeping();
-        if (!(mc.options.getCameraType() == CameraType.FIRST_PERSON && !flag && !mc.options.hideGui
+        if (!(mc.options.getCameraType() == CameraType.FIRST_PERSON && !flag && !mc.gui.hud.isHidden()
                 && !(((MultiPlayerGameModeAccessor) mc.gameMode).sb$getLocalPlayerMode() == GameType.SPECTATOR))) {
             return;
         }
@@ -69,17 +69,17 @@ public class BladeFirstPersonRender {
             float partialTicks = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 
             if (IrisCompat.isUsingRenderPack()) {
-                matrixStack.mulPose(Axis.XP.rotationDegrees(player.getXRot()));
+                matrixStack.rotate(Axis.XP.rotationDegrees(player.getXRot()));
             } else {
-                matrixStack.mulPose(Axis.YP.rotationDegrees(180.0F - Mth.lerp(partialTicks, player.yRotO, player.getYRot())));
+                matrixStack.rotate(Axis.YP.rotationDegrees(180.0F - Mth.lerp(partialTicks, player.yRotO, player.getYRot())));
             }
 
             matrixStack.translate(0.0f, 0.0f, -0.5f);
-            matrixStack.mulPose(Axis.ZP.rotationDegrees(180.0f));
+            matrixStack.rotate(Axis.ZP.rotationDegrees(180.0f));
             matrixStack.scale(1.2F, 1.0F, 1.0F);
 
             // no sync pitch
-            matrixStack.mulPose(Axis.XP.rotationDegrees(-Mth.clamp(player.getXRot(), -60F, 10F)));
+            matrixStack.rotate(Axis.XP.rotationDegrees(-Mth.clamp(player.getXRot(), -60F, 10F)));
 
             // layer.disableOffhandRendering();
             layer.submit(matrixStack, submitNodeCollector, combinedLightIn, mc.getEntityRenderDispatcher().extractEntity(mc.player, partialTicks), 0, 0);

@@ -9,7 +9,7 @@ import cn.sh1rocu.slashblade.util.neoforge.objloader.model.quad.BakedColors;
 import cn.sh1rocu.slashblade.util.neoforge.objloader.model.quad.BakedNormals;
 import com.mojang.blaze3d.platform.Transparency;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.vertex.VertexFormatElement;
+import com.mojang.renderpearl.api.vertex.VertexFormatElement;
 import net.minecraft.client.model.geom.builders.UVPair;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
@@ -50,6 +50,10 @@ public class QuadBakingVertexConsumer implements VertexConsumer {
     private ChunkSectionLayer chunkLayer;
     @Nullable
     private RenderType itemRenderType;
+    @Nullable
+    private RenderType itemGlintRenderType;
+    @Nullable
+    private RenderType itemGlintSpecialRenderType;
     private boolean shade;
     private int lightEmission;
     private boolean ambientOcclusion;
@@ -104,6 +108,11 @@ public class QuadBakingVertexConsumer implements VertexConsumer {
         return this;
     }
 
+    @Override
+    public VertexConsumer setUv3(float u, float v) {
+        return this;
+    }
+
     // TODO
     // @Override
     public VertexConsumer misc(VertexFormatElement element, int... rawData) {
@@ -142,6 +151,15 @@ public class QuadBakingVertexConsumer implements VertexConsumer {
         this.sprite = sprite;
         this.chunkLayer = chunkLayer;
         this.itemRenderType = itemRenderType;
+        boolean blockAtlas = sprite.atlasLocation().equals(TextureAtlas.LOCATION_BLOCKS);
+        boolean translucent = chunkLayer.translucent();
+        if (blockAtlas) {
+            this.itemGlintRenderType = translucent ? Sheets.translucentBlockItemGlintSheet() : Sheets.cutoutBlockItemGlintSheet();
+            this.itemGlintSpecialRenderType = translucent ? Sheets.translucentBlockItemGlintSpecialSheet() : Sheets.cutoutBlockItemGlintSpecialSheet();
+        } else {
+            this.itemGlintRenderType = translucent ? Sheets.translucentItemGlintSheet() : Sheets.cutoutItemGlintSheet();
+            this.itemGlintSpecialRenderType = translucent ? Sheets.translucentItemGlintSpecialSheet() : Sheets.cutoutItemGlintSpecialSheet();
+        }
     }
 
     public void setShade(boolean shade) {
@@ -175,7 +193,7 @@ public class QuadBakingVertexConsumer implements VertexConsumer {
         }
 
         // TODO
-        BakedQuad.MaterialInfo materialInfo = new BakedQuad.MaterialInfo(sprite, chunkLayer, itemRenderType, tintIndex, shade, lightEmission/*, ambientOcclusion*/);
+        BakedQuad.MaterialInfo materialInfo = new BakedQuad.MaterialInfo(sprite, chunkLayer, itemRenderType, itemGlintRenderType, itemGlintSpecialRenderType, tintIndex, shade ? direction : null, lightEmission);
         BakedNormals bakedNormals = BakedNormals.of(normals[0], normals[1], normals[2], normals[3]);
         BakedColors bakedColors = BakedColors.of(colors[0], colors[1], colors[2], colors[3]);
         if (interner != null) {
@@ -213,6 +231,8 @@ public class QuadBakingVertexConsumer implements VertexConsumer {
         sprite = null;
         chunkLayer = null;
         itemRenderType = null;
+        itemGlintRenderType = null;
+        itemGlintSpecialRenderType = null;
         shade = true;
         lightEmission = 0;
         ambientOcclusion = true;

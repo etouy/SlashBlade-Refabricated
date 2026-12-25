@@ -84,7 +84,7 @@ public class LockonCircleRender {
         offset = offset.scale(0.5f);
         poseStack.translate(offset.x(), offset.y(), offset.z());
 
-        poseStack.mulPose(((EntityRendererAccessor) renderer).sb$getEntityRenderDispatcher().camera.rotation());
+        poseStack.rotate(((EntityRendererAccessor) renderer).sb$getEntityRenderDispatcher().camera.rotation());
         // poseStack.scale(-0.025F, -0.025F, 0.025F);
 
         float scale = 0.0025f;

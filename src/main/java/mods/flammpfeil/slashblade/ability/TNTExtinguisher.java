@@ -26,7 +26,7 @@ public class TNTExtinguisher {
         world.sendParticles(ParticleTypes.SMOKE, target.getX(), target.getY() + target.getBbHeight() * 0.5,
                 target.getZ(), 5, target.getBbWidth() * 1.5, target.getBbHeight(), target.getBbWidth() * 1.5, 0.02D);
 
-        if (target.getType() == EntityType.TNT) {
+        if (target instanceof PrimedTnt) {
             if (world.getGameRules().get(GameRules.MOB_DROPS)) {
                 ItemEntity itementity = new ItemEntity(world, target.getX(), target.getY() + target.getBbHeight(),
                         target.getZ(), new ItemStack(Items.TNT));
